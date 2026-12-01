@@ -3697,7 +3697,7 @@
             "type": "array"
           },
           "extensionIds": {
-            "description": "Array of extension IDs to install in the session. Use ['all_ext'] to install all uploaded extensions.",
+            "description": "Array of extension IDs to install in the session. Use ['all_ext'] to install all uploaded extensions. With ['all_ext'], if several uploads share a name, only the most recently uploaded one is installed. A session can load at most 5 extensions.",
             "items": {
               "type": "string"
             },
