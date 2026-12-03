@@ -3806,7 +3806,7 @@
             "type": "boolean"
           },
           "region": {
-            "description": "The desired region for the session. Available: us-east, us-west, us-central, eu-west, eu-central, ap-northeast, ap-southeast, sa-east. Legacy codes (iad, lax, ord) are also accepted."
+            "description": "The desired region for the session. Sessions are only scheduled in regions with live capacity; any other region returns 400 listing the regions available right now. Recognized codes: us-east, us-west, us-central, eu-west, eu-central, ap-northeast, ap-southeast, sa-east. Legacy codes (iad, lax, ord) are also accepted."
           },
           "sessionContext": {
             "additionalProperties": false,
@@ -16680,6 +16680,26 @@
             },
             "description": "An error response from the API"
           },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
           "500": {
             "content": {
               "application/json": {
@@ -16748,6 +16768,26 @@
             },
             "description": "An error response from the API"
           },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
           "500": {
             "content": {
               "application/json": {
@@ -16797,6 +16837,26 @@
             "description": "Default Response"
           },
           "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
+          "403": {
             "content": {
               "application/json": {
                 "schema": {
