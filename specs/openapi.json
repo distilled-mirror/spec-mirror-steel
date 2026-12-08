@@ -4055,7 +4055,7 @@
                 "type": "boolean"
               },
               "humanizeInteractions": {
-                "description": "This flag will make the browser act more human-like by moving the mouse in a more natural way.",
+                "description": "This flag will make the browser act more human-like by moving the mouse in a more natural way. Defaults to true.",
                 "type": "boolean"
               },
               "skipFingerprintInjection": {
@@ -9232,7 +9232,7 @@
                 "type": "boolean"
               },
               "humanizeInteractions": {
-                "description": "This flag will make the browser act more human-like by moving the mouse in a more natural way",
+                "description": "This flag will make the browser act more human-like by moving the mouse in a more natural way. Defaults to true.",
                 "type": "boolean"
               },
               "skipFingerprintInjection": {
@@ -9602,7 +9602,7 @@
                       "type": "boolean"
                     },
                     "humanizeInteractions": {
-                      "description": "This flag will make the browser act more human-like by moving the mouse in a more natural way",
+                      "description": "This flag will make the browser act more human-like by moving the mouse in a more natural way. Defaults to true.",
                       "type": "boolean"
                     },
                     "skipFingerprintInjection": {
