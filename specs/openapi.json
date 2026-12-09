@@ -8906,6 +8906,38 @@
         "title": "sessionLiveDetailsResponse",
         "type": "object"
       },
+      "SessionLiveStreamResponse": {
+        "additionalProperties": false,
+        "description": "Read-only access to a running session's live video",
+        "properties": {
+          "expiresAt": {
+            "description": "When the token expires (ISO 8601). A stream that is already connected keeps playing after this time. Call the endpoint again for a new token.",
+            "type": "string"
+          },
+          "sessionId": {
+            "description": "Session ID",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "type": "string"
+          },
+          "token": {
+            "description": "View-only token for the WHEP endpoint. It can't send input or fetch Steel's ICE servers.",
+            "type": "string"
+          },
+          "whepUrl": {
+            "description": "WHEP endpoint for the session's live video. POST an SDP offer here with the token as a Bearer token to receive the stream.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "whepUrl",
+          "token",
+          "expiresAt"
+        ],
+        "title": "sessionLiveStreamResponse",
+        "type": "object"
+      },
       "SessionMetadata": {
         "additionalProperties": false,
         "properties": {
@@ -16240,6 +16272,93 @@
         ],
         "x-steel-sdk": {
           "method": "sessions.live_details"
+        }
+      }
+    },
+    "/v1/sessions/{id}/live-stream": {
+      "post": {
+        "description": "Returns read-only access to a running session's live video over WebRTC (WHEP). Use it to show the browser in your own player. The token is view-only and expires after 15 minutes. A connected stream keeps playing after that; call this endpoint again for a new token when you start or restart a stream. Send input over your own CDP connection. No ICE servers are returned, so bring your own TURN server if your network needs one.",
+        "operationId": "create_session_live_stream",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionLiveStreamResponse"
+                }
+              }
+            },
+            "description": "Read-only access to a running session's live video"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          }
+        },
+        "summary": "Get live stream access",
+        "tags": [
+          "Sessions"
+        ],
+        "x-steel-sdk": {
+          "method": "sessions.live_stream"
         }
       }
     },
