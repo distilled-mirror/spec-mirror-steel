@@ -4046,9 +4046,37 @@
             "description": "Enable automatic captcha solving. Default is false.",
             "type": "boolean"
           },
+          "stealth": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "autoCaptchaSolving": {
+                    "description": "Solve CAPTCHAs as soon as they are detected; when false, start solving with the solve endpoints. Applies only when `solveCaptcha` is on. Default true.",
+                    "type": "boolean"
+                  },
+                  "humanizeInteractions": {
+                    "description": "Move the mouse and type the way a person does. Default true.",
+                    "type": "boolean"
+                  },
+                  "skipFingerprintInjection": {
+                    "description": "Apply no fingerprint, and launch without stealth instead of in the Stealth browser. Default false.",
+                    "type": "boolean"
+                  }
+                },
+                "title": "Options",
+                "type": "object"
+              }
+            ],
+            "description": "Stealth for the session. `true` uses the Stealth browser with human-like input and automatic CAPTCHA solving. `false` turns all three off and applies no fingerprint. An object changes only the settings it names and keeps the rest of `true`, e.g. `{ autoCaptchaSolving: false }`. When omitted, verified organizations get `true`, except that a reused profile keeps the browser it was saved with."
+          },
           "stealthConfig": {
             "additionalProperties": false,
-            "description": "Stealth configuration for the session",
+            "deprecated": true,
+            "description": "Deprecated. Use `stealth` instead; this stops working on 2027-03-09. Until then, a request that sets any of these fields keeps the browser it got before and `stealth` is ignored. `humanizeInteractions` is on unless set to false.",
             "properties": {
               "autoCaptchaSolving": {
                 "description": "When true, captchas will be automatically solved when detected. When false, use the solve endpoints to manually initiate solving.",
@@ -4059,7 +4087,7 @@
                 "type": "boolean"
               },
               "skipFingerprintInjection": {
-                "description": "This flag will skip the fingerprint generation for the session.",
+                "description": "Skips fingerprint injection for the session.",
                 "type": "boolean"
               }
             },
@@ -9255,9 +9283,34 @@
             ],
             "type": "string"
           },
+          "stealth": {
+            "additionalProperties": false,
+            "description": "The stealth settings the session ran with. `browserMode` says whether it used the Stealth browser.",
+            "properties": {
+              "autoCaptchaSolving": {
+                "description": "Solve CAPTCHAs as soon as they are detected; when false, start solving with the solve endpoints. Applies only when `solveCaptcha` is on. Default true.",
+                "type": "boolean"
+              },
+              "humanizeInteractions": {
+                "description": "Move the mouse and type the way a person does. Default true.",
+                "type": "boolean"
+              },
+              "skipFingerprintInjection": {
+                "description": "Apply no fingerprint, and launch without stealth instead of in the Stealth browser. Default false.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "humanizeInteractions",
+              "skipFingerprintInjection",
+              "autoCaptchaSolving"
+            ],
+            "type": "object"
+          },
           "stealthConfig": {
             "additionalProperties": false,
-            "description": "Stealth configuration for the session",
+            "deprecated": true,
+            "description": "Deprecated. Read `stealth` instead; this field is removed on 2027-03-09.",
             "properties": {
               "autoCaptchaSolving": {
                 "description": "When true, captchas will be automatically solved when detected. When false, use the solve endpoints to manually initiate solving.",
@@ -9268,7 +9321,7 @@
                 "type": "boolean"
               },
               "skipFingerprintInjection": {
-                "description": "This flag will skip the fingerprint generation for the session.",
+                "description": "Skips fingerprint injection for the session.",
                 "type": "boolean"
               }
             },
@@ -9305,7 +9358,8 @@
           "proxySource",
           "proxyBytesUsed",
           "optimizeBandwidth",
-          "browserMode"
+          "browserMode",
+          "stealth"
         ],
         "title": "sessionResponse",
         "type": "object",
@@ -9625,9 +9679,34 @@
                   ],
                   "type": "string"
                 },
+                "stealth": {
+                  "additionalProperties": false,
+                  "description": "The stealth settings the session ran with. `browserMode` says whether it used the Stealth browser.",
+                  "properties": {
+                    "autoCaptchaSolving": {
+                      "description": "Solve CAPTCHAs as soon as they are detected; when false, start solving with the solve endpoints. Applies only when `solveCaptcha` is on. Default true.",
+                      "type": "boolean"
+                    },
+                    "humanizeInteractions": {
+                      "description": "Move the mouse and type the way a person does. Default true.",
+                      "type": "boolean"
+                    },
+                    "skipFingerprintInjection": {
+                      "description": "Apply no fingerprint, and launch without stealth instead of in the Stealth browser. Default false.",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "humanizeInteractions",
+                    "skipFingerprintInjection",
+                    "autoCaptchaSolving"
+                  ],
+                  "type": "object"
+                },
                 "stealthConfig": {
                   "additionalProperties": false,
-                  "description": "Stealth configuration for the session",
+                  "deprecated": true,
+                  "description": "Deprecated. Read `stealth` instead; this field is removed on 2027-03-09.",
                   "properties": {
                     "autoCaptchaSolving": {
                       "description": "When true, captchas will be automatically solved when detected. When false, use the solve endpoints to manually initiate solving.",
@@ -9638,7 +9717,7 @@
                       "type": "boolean"
                     },
                     "skipFingerprintInjection": {
-                      "description": "This flag will skip the fingerprint generation for the session.",
+                      "description": "Skips fingerprint injection for the session.",
                       "type": "boolean"
                     }
                   },
@@ -9675,7 +9754,8 @@
                 "proxySource",
                 "proxyBytesUsed",
                 "optimizeBandwidth",
-                "browserMode"
+                "browserMode",
+                "stealth"
               ],
               "type": "object"
             },
@@ -15494,7 +15574,7 @@
     },
     "/v1/sessions/{id}/cost": {
       "get": {
-        "description": "Returns the finalized cost of a released session as an exact amount in US dollars (e.g. 0.031905), suitable for precise billing passthrough.",
+        "description": "Returns the finalized cost of a released session as an exact amount in US dollars (e.g. 0.031905), suitable for precise billing passthrough. Returns 409 while the session is live, and 409 with code cost_not_finalized for a few seconds after release until final usage is written; retry on that code.",
         "operationId": "get_session_cost",
         "parameters": [
           {
