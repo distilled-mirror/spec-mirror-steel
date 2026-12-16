@@ -17783,7 +17783,7 @@
     },
     "/v1/sessions/{sessionId}/files.zip": {
       "get": {
-        "description": "Download all files from the session as a zip archive.",
+        "description": "Download session files as a ZIP archive.",
         "operationId": "download_archive",
         "parameters": [
           {
@@ -17837,7 +17837,37 @@
             },
             "description": "An error response from the API"
           },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
           "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An error response from the API"
+          },
+          "503": {
             "content": {
               "application/json": {
                 "schema": {
