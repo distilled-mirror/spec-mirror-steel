@@ -4043,7 +4043,7 @@
             "type": "string"
           },
           "solveCaptcha": {
-            "description": "Enable automatic captcha solving. Default is false.",
+            "description": "Turn on the CAPTCHA solver. Default is false. The solver runs only when this is `true`. `stealth.autoCaptchaSolving` then decides whether it starts as soon as a CAPTCHA is detected or only when you call the solve endpoints.",
             "type": "boolean"
           },
           "stealth": {
@@ -4071,7 +4071,7 @@
                 "type": "object"
               }
             ],
-            "description": "Stealth for the session. `true` uses the Stealth browser with human-like input and automatic CAPTCHA solving. `false` turns all three off and applies no fingerprint. An object changes only the settings it names and keeps the rest of `true`, e.g. `{ autoCaptchaSolving: false }`. When omitted, verified organizations get `true`, except that a reused profile keeps the browser it was saved with."
+            "description": "Stealth for the session. `true` uses the Stealth browser with human-like input and `autoCaptchaSolving` on; `false` turns these off and applies no fingerprint. An object changes only the settings it names and keeps the rest of `true`, e.g. `{ autoCaptchaSolving: false }`. Stealth does not turn on the CAPTCHA solver, which runs only when `solveCaptcha` is `true`. When omitted, verified organizations get `true`, except that a reused profile keeps the browser it was saved with."
           },
           "stealthConfig": {
             "additionalProperties": false,
@@ -9271,7 +9271,7 @@
             "type": "array"
           },
           "solveCaptcha": {
-            "description": "Indicates if captcha solving is enabled",
+            "description": "Whether the CAPTCHA solver is on for this session.",
             "type": "boolean"
           },
           "status": {
@@ -9667,7 +9667,7 @@
                   "type": "array"
                 },
                 "solveCaptcha": {
-                  "description": "Indicates if captcha solving is enabled",
+                  "description": "Whether the CAPTCHA solver is on for this session.",
                   "type": "boolean"
                 },
                 "status": {
@@ -16844,7 +16844,7 @@
     },
     "/v1/sessions/{sessionId}/captchas/solve": {
       "post": {
-        "description": "Solves captcha(s) for the session. If pageId, url, or taskId is provided, solves that specific captcha. If no parameters are provided, solves all detected captchas. Use this when autoCaptchaSolving is disabled in stealthConfig.",
+        "description": "Solves captcha(s) for the session. If pageId, url, or taskId is provided, solves that specific captcha. If no parameters are provided, solves all detected captchas. Needs a session created with `solveCaptcha: true`. Use it to start solving yourself when `stealth.autoCaptchaSolving` is `false`.",
         "operationId": "solve_captcha",
         "parameters": [
           {
