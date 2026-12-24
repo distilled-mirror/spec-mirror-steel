@@ -4094,7 +4094,7 @@
             "type": "object"
           },
           "timeout": {
-            "description": "Session timeout duration in milliseconds. Default is 300000 (5 minutes). On Launch and Scale, a value over the plan's maximum runs at the maximum; the response's `timeout` shows the value used.",
+            "description": "Session timeout duration in milliseconds. Default is 300000 (5 minutes). A value over the plan's maximum is rejected with `session_timeout_exceeded`.",
             "maximum": 9007199254740991,
             "minimum": -9007199254740991,
             "type": "integer"
